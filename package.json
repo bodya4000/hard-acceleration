@@ -1,0 +1,41 @@
+{
+  "name": "test-electro",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-rebuild -f -w my-native-addon",
+    "build": "electron-packager . test-electro --platform=win32 --arch=x64 --out=dist/ --overwrite --icon=assets/icon.ico"
+  },
+  "build": {
+    "appId": "com.my-electron-app",
+    "productName": "MyElectronApp",
+    "files": [
+      "build/**/*",
+      "public/electron.js"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^38.6.0",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "node-omxplayer": "^0.6.1"
+  }
+}
